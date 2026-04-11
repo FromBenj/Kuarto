@@ -1,0 +1,66 @@
+#header {
+  width: 100vw;
+  height: 20vh;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+}
+
+#game-stats {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+#game-players {
+  display: flex;
+  width: 100%;
+  justify-content: space-around;
+  align-items: end;
+  flex: 1;
+}
+
+#victory {
+  border-radius: 15rem;
+  padding: 0.5rem 1.5rem;
+  font-weight: bold;
+  color: #f0f0f0;
+  background: linear-gradient(145deg, #248a7ea3, #72ebde);
+  box-shadow:
+    inset 0 0 29px -4px #9dc3bf,
+    0 7px 5px 1px #94c9c2;
+  opacity: 70%;
+  font-size: 160%;
+}
+
+#score {
+  border-radius: 15rem;
+  padding: 0.5rem 1.6rem 0.5rem 10vw;
+  font-weight: bold;
+  color: #f0f0f0;
+  background: linear-gradient(145deg, #248a7ea3, #72ebde);
+  box-shadow:
+    inset 0 0 29px -4px #9dc3bf,
+    0 7px 5px 1px #94c9c2;
+  opacity: 70%;
+  font-size: 160%;
+}
+
+#main-logo {
+  height: 3rem;
+}
+
+#player-profile {
+  font-weight: bold;
+}
+
+#opponent-profile {
+  font-weight: bold;
+  opacity: 1;
+}
+
+.waiting-spinner {
+  width: 3.2rem;
+    height: auto;
+}

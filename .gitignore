@@ -1,0 +1,19 @@
+node_modules
+# Keep environment variables out of version control
+.env
+
+
+#VS Code
+.history/
+
+#Vite
+dist/
+
+/generated/prisma
+
+# Phpstorm
+.idea
+
+# Personal stuff
+.notes
+

@@ -1,0 +1,36 @@
+$colors: (
+        blue: cadetblue,
+        green: #2a9d8f,
+        light-green: #2a9d8f,
+        orange: #e4c4a2,
+        natural-wood: #e9be87,
+        dark-wood: #481717,
+);
+
+$main-top-height: 58vh;
+$menu-height: 5vh;
+
+body {
+  background: #dff6f3 linear-gradient(180deg, rgba(223, 246, 243, 1) 0%,
+          rgba(170, 228, 222, 1) 28%,
+          rgba(42, 157, 143, 1) 100%);
+  width: 100vw;
+  height: 100vh;
+  padding-top: 1vh;
+}
+
+#main-top {
+  height: $main-top-height;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+}
+
+#main-bottom {
+  height: calc(100vh - $main-top-height - $menu-height);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+

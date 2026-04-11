@@ -1,0 +1,43 @@
+<html lang="en-GB">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+      name="viewport"
+    />
+    <link rel="icon" type="image/png" href="/images/logo.ico" />
+    <title>Kuarto Login</title>
+  </head>
+  <body>
+    <div id="login-container">
+      <div class="d-flex flex-column justify-content-center align-items-center">
+        <div id="login-body"></div>
+        <div id="login-footer">
+          <div id="registered-player">
+            <h2 id="registered-name-title">Let's play as</h2>
+            <h2 id="registered-name"></h2>
+          </div>
+          <div id="name-input-container">
+            <p id="name-input-title">How to call you?</p>
+            <input
+              type="text"
+              id="player-name-input"
+              name="name"
+              required
+              maxlength="15"
+            />
+            <div
+              class="d-flex flex-column justify-content-center align-items-center"
+            >
+              <button id="login-submit" type="submit">Play</button>
+              <div id="login-other-account" class="d-flex justify-content-center align-items-center flex-column">
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="http://localhost:5173/main.js" type="module"></script>
+  </body>
+</html>

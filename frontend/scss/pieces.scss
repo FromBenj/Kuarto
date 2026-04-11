@@ -1,0 +1,74 @@
+@use "global";
+
+$layer2-width: 2.6rem;
+
+.pi-layer2-width {
+  width: $layer2-width;
+}
+
+.available-pieces {
+  aspect-ratio: 1;
+  margin: 0.5rem;
+  max-height: 4rem;
+  opacity: 0;
+}
+
+.pi-grooved {
+  aspect-ratio: 1;
+  width: $layer2-width;
+}
+
+.pi-carved {
+  aspect-ratio: 1;
+  width: 60%;
+}
+
+.pi-square {
+  border-radius: 10px;
+
+  .pi-grooved {
+    border-radius: 10px;
+  }
+
+  .pi-carved {
+    border-radius: 30%;
+  }
+}
+
+.pi-round {
+  border-radius: 100%;
+
+  .pi-grooved,
+  .pi-carved {
+    border-radius: 100%;
+  }
+}
+
+.pi-natural {
+  background-color: map-get(global.$colors, natural-wood);
+
+  .pi-grooved {
+    border: 3px solid map-get(global.$colors, dark-wood);
+  }
+
+  .pi-carved {
+    background-color: #c19f80;
+  }
+}
+
+.pi-dark {
+  background-color: map-get(global.$colors, dark-wood);
+
+  .pi-grooved {
+    border: 3px solid map-get(global.$colors, natural-wood);
+  }
+
+  .pi-carved {
+    background-color: #663941;
+  }
+}
+
+.pi-selected {
+  border: solid #bfdeda 6px;
+  opacity: 70% !important;
+}

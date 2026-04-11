@@ -1,0 +1,14 @@
+<div id="available-pieces-container">
+    <div id="available-pieces">
+        <% pieces.forEach(piece => { %>
+            <div
+                    class="<%= piece.styleClass.layer1 %> available-pieces d-flex align-items-center justify-content-center"
+                    data-id="<%= piece.id %>"
+                                >
+                <div class="<%= piece.styleClass.layer2 %> d-flex align-items-center justify-content-center">
+                    <div class="<%= piece.styleClass.layer3 %>"></div>
+                </div>
+            </div>
+        <% }) %>
+    </div>
+</div>

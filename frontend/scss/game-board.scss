@@ -1,0 +1,24 @@
+#game-board-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vw;
+}
+
+#game-board {
+  display: flex;
+  flex-wrap: wrap;
+  background: #7c3a03;
+  border-radius: 10px;
+  width: 80vw;
+  aspect-ratio: 1;
+  padding: 0.5rem;
+
+  .spot {
+    flex: 0 0 25%;
+    aspect-ratio: 1;
+    border: 2px solid #999;
+    border-radius: 10px;
+    background: #ffcea5;
+  }
+}
