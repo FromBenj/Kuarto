@@ -1,16 +1,16 @@
 import "./main.scss";
 
-import gameStart from "@/start.js";
-import { play } from "@/piece-played.js";
-import setPlayers from "@/login.js";
-import {handleSocket } from "@/socket.js";
-import { handlePieces } from "@/play.js";
+import { welcomeFlow } from "@/welcome.js";
+import { login } from "./js/login";
+import gameStart from "./js/start.js";
+import { play } from "./js/piece-played.js";
+import { handlePieces } from "./js/play.js";
 import { displayNameInput } from "@/another-account.js";
 
-document.addEventListener("DOMContentLoaded", () => {
-  setPlayers();
-  handleSocket();
-  gameStart();
+document.addEventListener("DOMContentLoaded", async () => {
+  welcomeFlow();
+  login();
+  await gameStart();
   play();
   handlePieces();
   displayNameInput();

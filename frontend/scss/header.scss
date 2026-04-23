@@ -1,7 +1,7 @@
 #header {
   width: 100vw;
   height: 20vh;
-  padding: 1rem;
+  padding: 1rem 1rem 3rem 1rem;
   display: flex;
   flex-direction: column;
 }
@@ -19,6 +19,7 @@
   justify-content: space-around;
   align-items: end;
   flex: 1;
+  padding: 1rem 0;
 }
 
 #victory {
@@ -58,9 +59,19 @@
 #opponent-profile {
   font-weight: bold;
   opacity: 1;
+  font-size: 1.8rem;
 }
 
-.waiting-spinner {
-  width: 3.2rem;
-    height: auto;
+#opponent-name {
+    opacity: 0;
+}
+
+#waiting-spinner {
+  width: 100vw;
+  height: auto;
+  position: fixed;
+  z-index: 2;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
 }

@@ -19,13 +19,15 @@
     "@prisma/adapter-better-sqlite3": "^7.6.0",
     "@prisma/client": "^7.6.0",
     "axios": "^1.13.6",
+    "bcrypt": "^6.0.0",
     "bootstrap": "^5.3.8",
     "ejs": "^5.0.1",
     "express": "^4.22.1",
     "express-session": "^1.18.0",
     "gsap": "^3.14.2",
     "socket.io": "^4.8.3",
-    "socket.io-client": "^4.8.3"
+    "socket.io-client": "^4.8.3",
+    "umbrellajs": "^3.3.3"
   },
   "devDependencies": {
     "dotenv": "^17.3.1",

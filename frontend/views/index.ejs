@@ -3,9 +3,15 @@
     <meta charset="UTF-8"/>
     <meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport"/>
     <link rel="icon" type="image/png" href="/images/logo.ico"/>
+    <script src="http://localhost:5173/main.js" type="module"></script>
     <title>Kuarto Game</title>
 </head>
 <body id="main-body">
+    <div>        
+    <img id="waiting-spinner" src="/images/waiting-spinner.svg" alt="Waiting spinner" />
+    <div id="waiting-blur"></div>
+</div>
+
 <div id="game-page" class="w-100 h-100">
     <div id="main-top">
         <%- include('partials/header') %>
@@ -21,7 +27,5 @@
         <%- include('partials/bottom-menu') %>
     </div>
 </div>
-
-<script src="http://localhost:5173/main.js" type="module"></script>
 </body>
 </html>

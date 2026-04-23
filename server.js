@@ -1,110 +1,69 @@
 import express from "express";
-import session from "express-session";
 import { createServer } from "node:http";
 import { Server } from "socket.io";
-import prisma from "./backend/lib/prisma.js";
-import { setBoardGame, setPieces } from "./backend/initialization.js";
-import path from "path";
-import { fileURLToPath } from "url";
-import { getPlayer } from "./backend/player.service.js";
+import { expressConfig } from "./config/express.js";
+import { setRoutes } from "./config/express.js";
+import { onConnection } from "./config/socket.js";
+import session from "express-session";
 
 export const app = express();
 const server = createServer(app);
 const io = new Server(server);
 
-const __filename = fileURLToPath(import.meta.url);
-export const __dirname = path.dirname(__filename);
-
-app.set("view engine", "ejs");
-app.set("views", path.join(__dirname, "frontend/views"));
-
-app.use(express.json());
-app.use(
-  session({
-    secret: "secret-key",
-    resave: false,
-    saveUninitialized: false,
-  }),
-);
-
-function checkLogin(req, res, next) {
-  const openPaths = ["/login", "/api/login"];
-  if (openPaths.includes(req.path)) {
-    return next();
-  }
-  if (!req.session.player) {
-    return res.redirect("/login");
-  }
-  next();
-}
-
-app.use(checkLogin);
-app.use(express.static(path.join(__dirname, "dist")));
-
-app.get("/login", (req, res) => {
-  res.render("login");
+// Middleware to connect Express and Socket.io
+const sessionMiddleware = session({
+  secret: "secret-key",
+  resave: false,
+  saveUninitialized: false,
+  cookie: {
+    httpOnly: true,
+    maxAge: 1000 * 60 * 60 * 24,
+    secure: false, // TO CHANGE in prod
+    sameSite: "lax",
+  },
 });
 
-app.get("/", (req, res) => {
-  setBoardGame();
-  const pieces = setPieces();
-
-  res.render("index", { pieces });
-});
-
-app.post("/logout", (req, res) => {
-  req.session.destroy();
-  res.redirect("/login");
-});
-
-// API
-app.post("/api/login", async (req, res) => {
-  const playerName = req.body.name;
-  const player = await getPlayer(playerName);
-  if (!player) {
-    return res.status(404).json({ error: "no player get/set" });
-  }
-  req.session.player = player;
-  res.json(req.session.player);
-});
-
+// Express
+expressConfig(app, sessionMiddleware);
+setRoutes(app);
 
 // Socket.io
-const players = new Map();
+io.use((socket, next) => {
+  sessionMiddleware(socket.request, {}, next);
+});
 
+const players = [];
+const sockets = [];
+const position = ["giver", "receiver"];
+let receiver = null;
 io.on("connection", (socket) => {
-  const clientsCount = io.engine.clientsCount;
-  console.log("number Of Players: ", clientsCount);
-  if (clientsCount > 2) {
-    socket.emit("error", "Server is full");
-    socket.disconnect();
-  }
-  if (clientsCount === 2) {
-    console.log("2nd user")
-  }
+  onConnection(io, socket);
 
-  // in idex.ejs send name of the person and then etc....
-  socket.on("registerPlayer", async (playerName) => {
-    players.set(socket.id, { id: socket.id, name: playerName });
-    const currentPlayers = Array.from(players.values());
-    const otherPlayer = currentPlayers.find(
-      (player) => player.name !== playerName,
-    );
-    if (!otherPlayer) return;
-    const [player, opponent] = await Promise.all([
-      prisma.player.findUnique({ where: { name: playerName } }),
-      prisma.player.findUnique({ where: { name: otherPlayer.name } }),
-    ]);
-    socket.emit("opponentReady", opponent);
-    socket.broadcast.emit("opponentReady", player);
-  });
-  
-  socket.on("piecePicked", async(pieceId) => {
-    socket .broadcast.emit("pieceReceived", pieceId)
-  })
+  const player = socket.request.session.player;
+  if (!player) return;
 
+  players.push(player);
+  sockets.push(socket);
+  if (players.length > 2) return;
+
+  socket.emit("new-player", players[0].name);
+  socket.broadcast.emit("new-player", player.name);
+
+  if (players.length == 2) {
+    const randPosition = Math.floor(Math.random() * 2);
+    
+    players[0].position = position[randPosition];
+    sockets[0].request.session.player = players[0];
+    sockets[0].request.session.save();
+    sockets[0].emit("start-position", players[0].position);
+
+    players[1].position = position[1 - randPosition];
+    sockets[1].request.session.player = players[1];
+    sockets[1].request.session.save();
+    sockets[1].emit("start-position", players[1].position);
+  }
   socket.on("disconnect", () => {
-    console.log("user disconnected");
+    players = players.filter((p) => p.name !== player.name);
   });
 });
 

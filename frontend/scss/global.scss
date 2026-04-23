@@ -7,8 +7,17 @@ $colors: (
         dark-wood: #481717,
 );
 
-$main-top-height: 58vh;
+$main-top-height: 70vh;
 $menu-height: 5vh;
+
+.h-0 {
+  height: 0;
+}
+
+.w-0 {
+  width: 0;
+}
+
 
 body {
   background: #dff6f3 linear-gradient(180deg, rgba(223, 246, 243, 1) 0%,

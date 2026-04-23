@@ -1,7 +1,14 @@
-import { pieceProps } from "./Piece.js";
-
-const boardGameX = 4;
-const boardGameY = 4;
+const pieceProps = {
+    color: ["natural", "dark"],
+    grooved: [0, 1],
+    carved: [0, 1],
+    shape: ["round", "square"],
+    styleClass: {
+        layer1: '',
+        layer2: '',
+        layer3: '',
+    }
+}
 
 export function setPieces() {
   const pieces = [];
@@ -47,18 +54,6 @@ const getRandomPieces = (pieces) => {
 
   return randomPieces;
 };
-
-export function setBoardGame() {
-  const boardGame = {};
-  for (let i = 0; i < boardGameX; i++) {
-    for (let j = 0; j < boardGameY; j++) {
-      const spot = `${i}-${j}`;
-      boardGame[spot] = null;
-    }
-  }
-
-  return boardGame;
-}
 
 const setPieceId = (piece) => {
   let id = "";

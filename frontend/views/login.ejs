@@ -6,19 +6,21 @@
       name="viewport"
     />
     <link rel="icon" type="image/png" href="/images/logo.ico" />
+    <script src="http://localhost:5173/main.js" type="module"></script>
     <title>Kuarto Login</title>
   </head>
   <body>
-    <div id="login-container">
+    <div id="login-page">
       <div class="d-flex flex-column justify-content-center align-items-center">
         <div id="login-body"></div>
         <div id="login-footer">
-          <div id="registered-player">
-            <h2 id="registered-name-title">Let's play as</h2>
+          <div id="welcome-player">
+            <h2 id="welcome-title"></h2>
             <h2 id="registered-name"></h2>
           </div>
-          <div id="name-input-container">
-            <p id="name-input-title">How to call you?</p>
+          <div id="login-container">
+            <p id="name-input-title">Your best player name?</p>
+            <label for="player-name-input"></label>
             <input
               type="text"
               id="player-name-input"
@@ -26,18 +28,28 @@
               required
               maxlength="15"
             />
+            <label for="password-input"></label>
+            <input
+              id="password-input"
+              name="password-input"
+              type="password"
+              minlength="1"
+              required
+            />
             <div
               class="d-flex flex-column justify-content-center align-items-center"
             >
               <button id="login-submit" type="submit">Play</button>
-              <div id="login-other-account" class="d-flex justify-content-center align-items-center flex-column">
+              <div
+                id="login-other-account"
+                class="justify-content-center align-items-center flex-column"
+              >
+                Another account ?
               </div>
             </div>
           </div>
         </div>
       </div>
     </div>
-
-    <script src="http://localhost:5173/main.js" type="module"></script>
   </body>
 </html>

@@ -12,12 +12,17 @@ generator client {
   output   = "../generated/prisma"
 }
 
-
-
-
 model Player {
   id        Int      @id @default(autoincrement())
   name      String   @unique
+  password  String   
   victory   Int      @default(0)
   avatar    String   @default("")
+  games     Game[]  
+}
+
+model Game {
+  id        Int      @id @default(autoincrement())
+  state     Json 
+  players   Player[] 
 }

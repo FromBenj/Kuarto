@@ -1,32 +1,41 @@
 import axios from "axios";
+import u from "umbrellajs";
 
-export default function setPlayer() {
-  const registeredPlayer = getRegisteredPlayer();
+// Login
+export function login() {
+  const registeredPlayer = localStorage.getItem("player");
   let player = JSON.parse(registeredPlayer);
-  if (player && player.name) {
-    loginAsRegistered(player.name);
-  }
+  const playerName = player?.name ?? null;
+  formAreaRendering(playerName);
+
   const nameInput = document.getElementById("player-name-input");
+  const passwordInput = document.getElementById("password-input");
   const submitButton = document.getElementById("login-submit");
-  if (!nameInput || !submitButton) return;
+
+  if (!nameInput || !passwordInput || !submitButton) return;
 
   submitButton.addEventListener("touchstart", () => {
-    if (submitButton.dataset.asRegistered === "true") {
-      axiosLogin(player.name);
-    }
-    const name = nameInput.value?.length > 0 ? nameInput.value : "";
-    console.log(name);
-    axiosLogin(name);
+    const name = nameInput.value;
+    const password = passwordInput.value;
+    // TO CHANGE
+    const loginType = "signin";
+    axiosLogin(name, password, loginType);
   });
 }
 
-const axiosLogin = (name) => {
+const axiosLogin = (name, password, loginType) => {
   const nameInput = document.getElementById("player-name-input");
-  if (!nameInput) return;
+  const passwordInput = document.getElementById("password-input");
+  // TO CHANGE
+  if (!nameInput || !passwordInput || !["login", "signin"].includes(loginType))
+    return;
 
+  console.log(loginType)
   axios
     .post("/api/login", {
       name: name,
+      password: password,
+      loginType: loginType,
     })
     .then((response) => {
       if (response.status === 200) {
@@ -37,14 +46,15 @@ const axiosLogin = (name) => {
       }
     })
     .catch((error) => {
-      console.log("error status:", error.status);
+      console.log("error: ", error);
       console.log("error message:", error.message);
     });
 };
 
-function loginAsRegistered(name) {
-  const registeredPlayer = document.getElementById("registered-player");
+function formAreaRendering(name) {
+  const registeredPlayer = document.getElementById("welcome-player");
   const registeredName = document.getElementById("registered-name");
+  const welcomeTitle = document.getElementById("welcome-title");
   const nameInput = document.getElementById("player-name-input");
   const loginButton = document.getElementById("login-submit");
   const otherAccount = document.getElementById("login-other-account");
@@ -53,26 +63,21 @@ function loginAsRegistered(name) {
   if (
     !registeredPlayer ||
     !registeredName ||
+    !welcomeTitle ||
     !nameInput ||
     !loginButton ||
     !otherAccount ||
-    !nameInputTitle ||
-    !getRegisteredPlayer()
+    !nameInputTitle
   )
     return;
-
-  nameInputTitle.style.display = "none";
-  nameInput.style.height = "0";
-  nameInput.style.padding = "0";
-  nameInput.style.display = "none";
-  console.log(nameInput.style.display);
-  nameInput.value = name;
-  registeredPlayer.style.display = "flex";
-  registeredName.innerText = name;
-  otherAccount.innerText = "Another account ?";
-  loginButton.dataset.asRegistered = "true";
+  if (!name) {
+    u(otherAccount).addClass("d-none");
+    return;
+  }
+  console.log("regist");
+  u(nameInput).addClass("h-0 w-0 d-none").first().value = name;
+  u(nameInputTitle).addClass("d-none");
+  u(registeredName).text(name);
+  u(welcomeTitle).text("Let's play as");
+  u(loginButton).attr("data-as-registered", "true");
 }
-
-const getRegisteredPlayer = () => {
-  return localStorage.getItem("player");
-};

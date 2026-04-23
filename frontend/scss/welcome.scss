@@ -1,0 +1,25 @@
+#welcome-container {
+  height: 100%;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+}
+
+#kuarto-logo,
+#kuarto-light-logo {
+  width: min(60vw, 60vh);
+  height: auto;
+  aspect-ratio: 1;
+  position: absolute;
+  opacity: 0;
+}
+
+#kuarto-logo {
+  z-index: 2;
+}
+
+#kuarto-light-logo {
+  z-index: 1;
+}

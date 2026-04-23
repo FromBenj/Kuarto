@@ -1,10 +1,17 @@
 import gsap from "gsap";
+import axios from "axios";
+import { io } from "socket.io-client";
+import getPlayer from "./player";
 
-export default function gameStart() {
+const socket = io();
+
+export default async function gameStart() {
   const gamePage = document.getElementById("game-page");
-  if (!gamePage) return;
+  const player = await getPlayer();
+  if (!gamePage || !player) return;
 
   initialPiecesAnimation();
+  settleOpponents(socket, player);
 }
 
 function initialPiecesAnimation() {
@@ -19,28 +26,48 @@ function initialPiecesAnimation() {
   });
 }
 
-export function settleOpponent(opponent) {
-  const opponentProfile = document.getElementById("opponent-profile");
-  const opponentName = document.getElementById("opponent-name");  
-  if (!opponentProfile || !opponentName) return;
+function settleOpponents(socket, player) {
+  const playerName = document.getElementById("player-name");
+  if (!playerName || !player) return;
+  playerName.innerText = player.name;
 
-  opponentName.innerText = opponent.name;
-  renderOpponent(opponentProfile);
+  socket.on("new-player", (name) => {
+    console.log("your opponent is: ", name);
+    renderOpponent(name);
+
+    socket.emit("new-player", () => {
+      player.name;
+    });
+  });
 }
 
-const renderOpponent = (opponentProfile) => {
-  if (!opponentProfile) return;
-  gsap.fromTo(
-    opponentProfile,
-    { opacity: 0 },
-    { opacity: 1, duration: 1, ease: "power2.out" },
-  );
-};
+function renderOpponent(name) {
+  const waitingSpinner = document.getElementById("waiting-spinner");
+  const opponentName = document.getElementById("opponent-name");
 
-// async function initializeBoardGame() {
-//
-//     fet
-//
-//     localStorage.setItem("boardGame", JSON.stringify(boardGame));
-//
-// }
+  if (!waitingSpinner || !opponentName) return;
+
+  const tl = gsap.timeline({
+    onStart: () => (opponentName.innerText = name),
+    onComplete: () => {
+      waitingSpinner.style.display = "none";
+      socket.on("start-position", (position) => {
+        setInitialPosition(position);
+      });
+    },
+  });
+
+  tl.to(opponentName, {
+    opacity: 1,
+    duration: 1,
+    ease: "power2.out",
+  }).fromTo(
+    waitingSpinner,
+    { opacity: 1 },
+    { opacity: 0, duration: 1, ease: "power2.out" },
+  );
+}
+
+function giveInitialPosition(position) {
+  console.log(position);
+}
