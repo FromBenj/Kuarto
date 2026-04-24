@@ -4,7 +4,6 @@ import { playerLogin } from "../backend/login.js";
 import { setPieces } from "../backend/piece.js";
 import session from "express-session";
 import { fileURLToPath } from "url";
-import { log } from "node:console";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
